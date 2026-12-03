@@ -39,7 +39,7 @@ export const Empty = styled('div')(({ theme }) => ({
   '& .text': { margin: 0, color: theme.palette.text.secondary },
   '& .title': {
     margin: 0,
-    fontSize: theme.typography.subtitle1.fontSize,
+    fontSize: 'inherit',
     fontWeight: 600,
     lineHeight: 1.25,
     color: theme.palette.text.primary
