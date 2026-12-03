@@ -429,3 +429,25 @@ export { LineIcon } from './LineIcon';
 export { ReloadIcon } from './ReloadIcon';
 export { RightDownIcon } from './RightDownIcon';
 export { WatchIcon } from './WatchIcon';
+
+// Engenharia e IA
+export { RobotIcon } from './RobotIcon';
+export { SparkIcon } from './SparkIcon';
+export { CpuIcon } from './CpuIcon';
+export { DatabaseIcon } from './DatabaseIcon';
+export { ServerIcon } from './ServerIcon';
+export { CloudIcon } from './CloudIcon';
+export { TerminalIcon } from './TerminalIcon';
+export { CodeIcon } from './CodeIcon';
+export { CodeEditorIcon } from './CodeEditorIcon';
+export { CursorIcon } from './CursorIcon';
+export { GitBranchIcon } from './GitBranchIcon';
+export { FolderIcon } from './FolderIcon';
+export { FileIcon } from './FileIcon';
+export { LayersIcon } from './LayersIcon';
+export { PlugIcon } from './PlugIcon';
+export { WorkflowIcon } from './WorkflowIcon';
+export { BoltIcon } from './BoltIcon';
+export { AgentTeamIcon } from './AgentTeamIcon';
+export { PauseIcon } from './PauseIcon';
+export { PulseIcon } from './PulseIcon';
