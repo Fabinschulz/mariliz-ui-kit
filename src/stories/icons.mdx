@@ -328,6 +328,29 @@ export const menu = [
   'DashboardIcon'
 ];
 
+export const engenharia = [
+  'RobotIcon',
+  'SparkIcon',
+  'AgentTeamIcon',
+  'CpuIcon',
+  'CloudIcon',
+  'ServerIcon',
+  'DatabaseIcon',
+  'TerminalIcon',
+  'CodeIcon',
+  'CodeEditorIcon',
+  'CursorIcon',
+  'GitBranchIcon',
+  'FolderIcon',
+  'FileIcon',
+  'LayersIcon',
+  'PlugIcon',
+  'WorkflowIcon',
+  'BoltIcon',
+  'PauseIcon',
+  'PulseIcon'
+];
+
 export const dispositivos = [
   'LightIcon',
   'DarkIcon',
@@ -360,6 +383,7 @@ export const dispositivos = [
 <Title title="Negócios" icons={business} />
 <Title title="Menu" icons={menu} />
 <Title title="Dispositivos" icons={dispositivos} />
+<Title title="Engenharia e IA" icons={engenharia} />
 <Title
   title="Interface"
   icons={Object.keys(Icons).filter(
@@ -374,7 +398,8 @@ export const dispositivos = [
         ...study,
         ...business,
         ...menu,
-        ...dispositivos
+        ...dispositivos,
+        ...engenharia
       ].includes(iconName)
   )}
 />
