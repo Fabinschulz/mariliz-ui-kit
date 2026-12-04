@@ -10,12 +10,18 @@ const FilterChip: FunctionComponent<FilterChipProps> = ({
   type = 'button',
   ...props
 }) => {
-  const accessibleName =
-    count !== undefined && typeof label === 'string' ? `${label} (${count})` : undefined;
+  const hasTextCount = count !== undefined && typeof label === 'string';
+  // WCAG 2.5.3: o nome acessível precisa conter o texto visível, então segue a mesma ordem e a
+  // mesma pontuação do que se vê ("Rótulo N"). O espaço no texto separa rótulo e número na leitura
+  // do conteúdo visível, já que o afastamento na tela vem do `gap` do estilo.
+  const accessibleName = hasTextCount ? `${label} ${count}` : undefined;
 
   return (
     <Chip type={type} aria-pressed={selected} aria-label={accessibleName} {...props}>
-      <span className="label">{label}</span>
+      <span className="label">
+        {label}
+        {hasTextCount && ' '}
+      </span>
       {count !== undefined && (
         <span className="count" aria-hidden={accessibleName ? true : undefined}>
           {count}
