@@ -36,13 +36,13 @@ export const StyledListItem = styled(ListItem, {
       background: theme.palette.action.hover
     },
     '& svg': {
-      color: openMenu ? theme.palette?.common?.white : theme.palette.primary.main,
+      color: openMenu ? theme.palette.primary.contrastText : theme.palette.primary.main,
       '& path': {
-        stroke: openMenu ? theme.palette?.common?.white : theme.palette.primary.main
+        stroke: openMenu ? theme.palette.primary.contrastText : theme.palette.primary.main
       }
     },
     '& .title > .MuiTypography-root': {
-      color: theme.palette?.common?.white,
+      color: theme.palette.primary.contrastText,
       fontWeight: 700
     }
   },
