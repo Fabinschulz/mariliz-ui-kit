@@ -4,11 +4,17 @@ import { alpha } from '@mui/material/styles';
 export const palette: ThemeOptions['palette'] = {
   mode: 'dark',
 
+  // Contraste WCAG AA (4,5:1), conferido em tests/theme-dark-contrast.test.ts.
+  // main: texto, ícone e borda primários sobre o fundo escuro.
+  // contrastText: texto sobre o fundo primário preenchido. Branco não passa em
+  // nenhum azul claro o bastante para ser lido sobre o fundo escuro, então vai o
+  // azul do próprio fundo (padrão de tema escuro: cor clara com texto escuro).
+  // dark: fundo do botão preenchido no hover; precisa manter contraste com o contrastText.
   primary: {
     light: '#6A95F0',
-    main: '#3D7BF2',
-    dark: '#0762ED',
-    contrastText: '#FFFFFF'
+    main: '#5A8FF5',
+    dark: '#3D7BF2',
+    contrastText: '#0B1224'
   },
 
   secondary: {

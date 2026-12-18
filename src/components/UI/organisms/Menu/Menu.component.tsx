@@ -3,7 +3,7 @@ import type { FunctionComponent } from 'react';
 import type { MenuLabels, MenuProps } from './Menu.interface';
 import { useState, useEffect, useRef } from 'react';
 import Box from '@mui/material/Box';
-import { IconButton, Skeleton, Stack, styled, Typography } from '@mui/material';
+import { IconButton, List, Skeleton, Stack, styled, Typography } from '@mui/material';
 import {
   Drawer,
   LogoBox,
@@ -157,37 +157,39 @@ const Menu: FunctionComponent<MenuProps> = ({
         <StyledDivider />
         <TitleMenu title={labels.account} open={open} />
 
-        <StyledListItem disablePadding openMenu={open}>
-          {onClickLogout && (
-            <StyledListItemButton
-              sx={{
-                minHeight: 48,
-                justifyContent: open ? 'initial' : 'center',
-                px: 2.5
-              }}
-              onClick={onClickLogout}
-              aria-label={open ? undefined : labels.logout}
-            >
-              <StyledListItemIcon
+        <List disablePadding>
+          <StyledListItem disablePadding openMenu={open}>
+            {onClickLogout && (
+              <StyledListItemButton
                 sx={{
-                  mr: open ? 2 : 0
+                  minHeight: 48,
+                  justifyContent: open ? 'initial' : 'center',
+                  px: 2.5
                 }}
+                onClick={onClickLogout}
+                aria-label={open ? undefined : labels.logout}
               >
-                <SignInIcon />
-              </StyledListItemIcon>
-              <StyledListItemText
-                primary={labels.logout}
-                sx={{ display: open ? 'block' : 'none' }}
-                className="title"
-              />
-            </StyledListItemButton>
-          )}
-          {avatarTitle && (
-            <Stack sx={{ alignItems: open ? 'flex-start' : 'center', mt: 2 }}>
-              <Avatar title={avatarTitle} subtitle={avatarSubtitle} showText={open} />
-            </Stack>
-          )}
-        </StyledListItem>
+                <StyledListItemIcon
+                  sx={{
+                    mr: open ? 2 : 0
+                  }}
+                >
+                  <SignInIcon />
+                </StyledListItemIcon>
+                <StyledListItemText
+                  primary={labels.logout}
+                  sx={{ display: open ? 'block' : 'none' }}
+                  className="title"
+                />
+              </StyledListItemButton>
+            )}
+            {avatarTitle && (
+              <Stack sx={{ alignItems: open ? 'flex-start' : 'center', mt: 2 }}>
+                <Avatar title={avatarTitle} subtitle={avatarSubtitle} showText={open} />
+              </Stack>
+            )}
+          </StyledListItem>
+        </List>
       </Drawer>
     </Box>
   );
