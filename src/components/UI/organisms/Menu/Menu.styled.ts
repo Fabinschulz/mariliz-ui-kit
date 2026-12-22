@@ -14,6 +14,7 @@ import {
 } from '@mui/material';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import { alpha, styled } from '@mui/material/styles';
+import { MENU_WIDTH } from './Menu.constants';
 
 export const StyledListItemIcon = styled(ListItemIcon)(() => ({
   minWidth: 0,
@@ -174,7 +175,9 @@ export const Drawer = styled(MuiDrawer, { shouldForwardProp: (prop) => prop !== 
       borderRadius: '0 10px 10px 0',
       border: `0.5px solid ${alpha(theme.palette.neutral.light, 0.5)}`,
       padding: '35px 11px',
-      width: open ? 240 : 90,
+      width: open ? MENU_WIDTH.expanded : MENU_WIDTH.collapsed,
+      // Sem o CssBaseline, o padding e a borda somariam por fora e o papel cobriria o conteúdo.
+      boxSizing: 'border-box',
       transition: 'width 0.1s ease-in-out',
       overflowX: 'hidden'
     }

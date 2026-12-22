@@ -56,7 +56,9 @@ export interface MenuProps {
   logoIcon?: ReactNode;
 
   /**
-   * Recebe a largura ocupada pelo menu (270 expandido, 105 recolhido) para ajustar o layout.
+   * Recebe a largura em px realmente ocupada pela gaveta (240 expandido, 90 recolhido). A gaveta
+   * é fixa na tela, então use o valor para afastar o conteúdo. Para ter um respiro entre os dois,
+   * aplique o espaçamento no próprio conteúdo.
    */
   drawerWidthMain?: (width: number) => void;
 

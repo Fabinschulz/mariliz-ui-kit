@@ -15,6 +15,7 @@ import {
 } from './Menu.styled';
 import { useOnClickOutside } from '@/utils';
 import { CustomMenu } from './CustomMenu';
+import { MENU_WIDTH } from './Menu.constants';
 import { LeftIcon, RightIcon, SignInIcon } from '../../icons';
 import { Avatar } from '../../atoms';
 
@@ -105,7 +106,7 @@ const Menu: FunctionComponent<MenuProps> = ({
   const [activeIndex, setActiveIndex] = useState(-1);
 
   useEffect(() => {
-    drawerWidthMain?.(open ? 270 : 105);
+    drawerWidthMain?.(open ? MENU_WIDTH.expanded : MENU_WIDTH.collapsed);
   }, [drawerWidthMain, open]);
 
   return (
