@@ -13,7 +13,7 @@ import {
   List
 } from '@mui/material';
 import ListItemIcon from '@mui/material/ListItemIcon';
-import { alpha, styled } from '@mui/material/styles';
+import { alpha, styled, type Theme } from '@mui/material/styles';
 import { MENU_WIDTH } from './Menu.constants';
 
 export const StyledListItemIcon = styled(ListItemIcon)(() => ({
@@ -21,65 +21,68 @@ export const StyledListItemIcon = styled(ListItemIcon)(() => ({
   justifyContent: 'center'
 }));
 
-type ListItemProps = {
-  openMenu: boolean;
-};
-
-export const StyledListItem = styled(ListItem, {
-  shouldForwardProp: (prop) => prop !== 'openMenu'
-})<ListItemProps>(({ theme, openMenu }) => ({
+export const StyledListItem = styled(ListItem)(({ theme }) => ({
   display: 'block',
   '& svg': {
     color: theme.palette?.neutral?.medium
-  },
-  '&.active': {
-    '.MuiTouchRipple-root': {
-      background: theme.palette.action.hover
-    },
-    '& svg': {
-      color: openMenu ? theme.palette.primary.contrastText : theme.palette.primary.main,
-      '& path': {
-        stroke: openMenu ? theme.palette.primary.contrastText : theme.palette.primary.main
-      }
-    },
-    '& .title > .MuiTypography-root': {
-      color: theme.palette.primary.contrastText,
-      fontWeight: 700
-    }
-  },
-  '&:hover': {
-    '.MuiTouchRipple-root': {
-      background: theme.palette.action.hover
-    },
-    '& svg': {
-      color: theme.palette.primary.main,
-      '& path': {
-        stroke: theme.palette.primary.main
-      }
-    },
-    '& .title > .MuiTypography-root': {
-      color: theme.palette.primary.main,
-      fontWeight: 700
-    }
   }
 }));
 
-export const StyledListItemButton = styled(ListItemButton)(() => ({
-  padding: '10px',
+const focusRing = (theme: Theme) => ({
+  outline: `2px solid ${theme.palette.primary.main}`,
+  // Para dentro: a lista rola e cortaria um anel desenhado por fora.
+  outlineOffset: -2
+});
+
+/** Item recolhido: quadrado de 40 px centralizado, só com o ícone. */
+export const collapsedItemSx = {
+  width: 40,
+  height: 40,
+  mx: 'auto',
+  p: 0,
+  justifyContent: 'center'
+} as const;
+
+export const StyledListItemButton = styled(ListItemButton)(({ theme }) => ({
+  minHeight: 40,
+  padding: '8px 12px',
+  gap: '12px',
   borderRadius: '10px',
   position: 'relative',
-  '& > div > svg': {
-    width: '22px',
-    height: '24px'
-  }
+  '& .MuiListItemIcon-root > svg': {
+    width: '20px',
+    height: '20px'
+  },
+  '&:hover .MuiListItemIcon-root svg': {
+    color: theme.palette.primary.main
+  },
+  '&:hover .MuiTypography-root': {
+    color: theme.palette.text.primary
+  },
+  // Fundo e ícone seguem o tema (`action.selected` e `primary.main`). O texto fica em
+  // `text.primary` para manter o contraste AA com qualquer cor primária.
+  '&.Mui-selected, &.Mui-selected:hover, &.Mui-selected.Mui-focusVisible': {
+    backgroundColor: theme.palette.action.selected
+  },
+  '&.Mui-selected .MuiListItemIcon-root svg': {
+    color: theme.palette.primary.main
+  },
+  '&.Mui-selected .MuiTypography-root': {
+    color: theme.palette.text.primary,
+    fontWeight: 700
+  },
+  '&.Mui-focusVisible': focusRing(theme)
 })) as unknown as typeof ListItemButton;
 
-export const StyledListItemText = styled(ListItemText)(({ theme, color }) => ({
+export const StyledListItemText = styled(ListItemText)(({ theme }) => ({
+  margin: 0,
   '& .MuiTypography-root': {
-    ...theme.typography.body1,
-    color: color ?? theme.palette?.neutral?.medium,
-    lineHeight: '19px',
-    minWidth: '159px'
+    ...theme.typography.body2,
+    color: theme.palette?.neutral?.medium,
+    lineHeight: '20px',
+    // Só rótulos longos demais chegam a quebrar, em vez de serem cortados.
+    whiteSpace: 'normal',
+    overflowWrap: 'break-word'
   }
 }));
 
@@ -100,35 +103,43 @@ export const LogoBox = styled(Box)(() => ({
   }
 }));
 
-export const StyledAccordion = styled(Accordion)(() => ({
+export const StyledAccordion = styled(Accordion)(({ theme }) => ({
   border: 'none',
   boxShadow: 'none',
-  '& .MuiAccordionSummary-root': {
-    padding: 0
-  },
-  '&:not(:last-child)': {
-    borderBottom: 0
-  },
+  // O Paper do Accordion pintaria um fundo próprio sobre a gaveta no tema escuro.
+  background: 'transparent',
   '&:before': {
     display: 'none'
   },
-  '& .MuiAccordionSummary-content': {
+  '&.Mui-expanded': {
     margin: 0
+  },
+  '& .MuiAccordionSummary-root, & .MuiAccordionSummary-root.Mui-expanded': {
+    padding: 0,
+    minHeight: 40,
+    borderRadius: '10px'
+  },
+  '& .MuiAccordionSummary-root.Mui-focusVisible': {
+    backgroundColor: 'transparent',
+    ...focusRing(theme)
+  },
+  '& .MuiAccordionSummary-content, & .MuiAccordionSummary-content.Mui-expanded': {
+    margin: 0,
+    minWidth: 0
   },
   '& .MuiAccordionSummary-expandIconWrapper': {
     position: 'absolute',
-    right: '12px'
-  },
-  '& .MuiAccordionSummary-content.Mui-expanded, &:not(:last-of-type)': {
-    margin: 0
-  },
-  '& .Mui-expanded': {
-    minHeight: '10px!important'
+    right: '8px',
+    '& svg': {
+      width: '16px',
+      height: '16px'
+    }
   }
 }));
 
 export const StyledAccordionDetails = styled(AccordionDetails)(() => ({
-  padding: '0 0 12px 60px',
+  // O texto do submenu começa alinhado ao texto do item (12 + 20 + 12 px).
+  padding: '0 0 8px 44px',
   maxWidth: '100%'
 }));
 
@@ -146,7 +157,7 @@ export const StyledLink = styled(Link)(({ theme }) => ({
 }));
 
 export const StyledStack = styled(Stack)(({ theme }) => ({
-  marginTop: '8px',
+  margin: '8px 0 0',
   paddingLeft: 0,
   listStyle: 'none',
   '& li': {
@@ -185,9 +196,12 @@ export const Drawer = styled(MuiDrawer, { shouldForwardProp: (prop) => prop !== 
 );
 
 export const StyledList = styled(List)(({ theme }) => ({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: '4px',
   overflow: 'auto',
   overflowX: 'hidden',
-  padding: '0 10px',
+  padding: 0,
   '&::-webkit-scrollbar': {
     width: '0.4em'
   },

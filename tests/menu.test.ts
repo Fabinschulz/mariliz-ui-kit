@@ -1,7 +1,8 @@
 /**
- * O `drawerWidthMain` do `Menu` é usado pela aplicação para afastar o conteúdo, então tem que
- * informar a largura que o papel da gaveta realmente ocupa. Monta o componente no jsdom e
- * compara o valor informado com o CSS aplicado.
+ * Monta o `Menu` no jsdom e confere o CSS aplicado:
+ * - `drawerWidthMain` é usado pela aplicação para afastar o conteúdo, então tem que informar a
+ *   largura que o papel da gaveta realmente ocupa;
+ * - os itens (inclusive o cabeçalho de submenu e o de sair) seguem a mesma medida.
  */
 import assert from 'node:assert/strict';
 import { after, describe, it } from 'node:test';
@@ -25,6 +26,12 @@ const theme = initializeTheme();
 
 after(() => window.close());
 
+const items = [
+  { title: 'Pedidos', href: '/pedidos', active: true },
+  { title: 'Perfil', href: '/perfil' },
+  { title: 'Integrações', href: '/integracoes', submenu: [{ title: 'Canais', href: '/canais' }] }
+];
+
 async function mountMenu(defaultOpen: boolean) {
   const widths: number[] = [];
   const container = document.body.appendChild(document.createElement('div'));
@@ -35,7 +42,12 @@ async function mountMenu(defaultOpen: boolean) {
       createElement(Provider, {
         theme,
         cssBaseline: false,
-        children: createElement(Menu, { defaultOpen, drawerWidthMain: (width) => widths.push(width) })
+        children: createElement(Menu, {
+          defaultOpen,
+          items,
+          onClickLogout: () => {},
+          drawerWidthMain: (width) => widths.push(width)
+        })
       })
     );
   });
@@ -49,6 +61,7 @@ async function mountMenu(defaultOpen: boolean) {
   return {
     reported: () => widths.at(-1),
     paper: () => window.getComputedStyle(find('.MuiDrawer-paper')),
+    buttons: () => [...container.querySelectorAll('.MuiListItemButton-root')],
     toggle: () => act(async () => find<HTMLButtonElement>('button[aria-expanded]').click()),
     unmount: async () => {
       await act(async () => root.unmount());
@@ -77,6 +90,32 @@ describe('Menu: drawerWidthMain informa a largura ocupada pela gaveta', () => {
       await menu.toggle();
       assert.notEqual(menu.reported(), before);
       assertReportsPaperWidth(menu);
+
+      await menu.unmount();
+    });
+  }
+});
+
+describe('Menu: proporção dos itens', () => {
+  for (const [state, defaultOpen] of [
+    ['expandido', true],
+    ['recolhido', false]
+  ] as const) {
+    it(`menu ${state}: itens de 40 px e ativo com o fundo de seleção do tema`, async () => {
+      const menu = await mountMenu(defaultOpen);
+      const buttons = menu.buttons();
+      // Dois itens simples, o cabeçalho do submenu e o de sair.
+      assert.equal(buttons.length, items.length + 1);
+
+      for (const button of buttons) {
+        const style = window.getComputedStyle(button);
+        assert.equal(style.minHeight, '40px', button.textContent ?? '');
+        if (!defaultOpen) assert.deepEqual([style.width, style.height], ['40px', '40px']);
+      }
+
+      const [active, ...others] = buttons.map((button) => window.getComputedStyle(button).backgroundColor);
+      assert.equal(active, theme.palette.action.selected);
+      for (const background of others) assert.notEqual(background, theme.palette.action.selected);
 
       await menu.unmount();
     });
