@@ -2,6 +2,7 @@
 import type { MenuItems } from './Menu.interface';
 import { useId } from 'react';
 import {
+  collapsedItemSx,
   StyledAccordion,
   StyledAccordionDetails,
   StyledLink,
@@ -38,7 +39,6 @@ export const CustomMenu = ({
     <StyledList>
       {itemsList?.map((item, index) => {
         const isActive = !!item.active;
-        const isHighlighted = open && isActive;
         const key = item.href ?? item.title ?? index;
 
         if (item.submenu) {
@@ -46,12 +46,7 @@ export const CustomMenu = ({
           const panelId = `${baseId}-menu-${index}-panel`;
 
           return (
-            <StyledListItem
-              key={key}
-              disablePadding
-              className={clsx(isActive && 'active')}
-              openMenu={open}
-            >
+            <StyledListItem key={key} disablePadding className={clsx(isActive && 'active')}>
               <StyledAccordion
                 expanded={activeIndex === index}
                 onChange={() => {
@@ -66,8 +61,9 @@ export const CustomMenu = ({
                   id={headerId}
                   aria-label={open ? undefined : item.title}
                   sx={{
+                    ...(!open && { width: 40, mx: 'auto' }),
                     '& .MuiAccordionSummary-expandIconWrapper': {
-                      display: open ? 'block' : 'none'
+                      display: open ? 'flex' : 'none'
                     }
                   }}
                 >
@@ -75,15 +71,11 @@ export const CustomMenu = ({
                     component="div"
                     tabIndex={-1}
                     disableRipple
-                    sx={{
-                      minHeight: 48,
-                      justifyContent: open ? 'initial' : 'center',
-                      px: 2.5,
-                      marginBottom: '.60rem',
-                      width: '100%'
-                    }}
+                    selected={isActive}
+                    // O espaço à direita é da seta de abrir o submenu.
+                    sx={open ? { width: '100%', pr: '32px' } : collapsedItemSx}
                   >
-                    <StyledListItemIcon sx={{ mr: open ? 2 : 0 }}>{item.icon}</StyledListItemIcon>
+                    <StyledListItemIcon>{item.icon}</StyledListItemIcon>
 
                     <StyledListItemText
                       primary={item.title}
@@ -147,25 +139,15 @@ export const CustomMenu = ({
         }
 
         return (
-          <StyledListItem
-            key={key}
-            disablePadding
-            className={clsx(isActive && 'active')}
-            openMenu={open}
-          >
+          <StyledListItem key={key} disablePadding className={clsx(isActive && 'active')}>
             <StyledListItemButton
               href={item.href}
               aria-current={isActive ? 'page' : undefined}
               aria-label={open ? undefined : item.title}
-              sx={{
-                minHeight: 48,
-                justifyContent: open ? 'initial' : 'center',
-                px: 2.5,
-                marginBottom: '.60rem',
-                backgroundColor: isHighlighted ? 'primary.main' : 'transparent'
-              }}
+              selected={isActive}
+              sx={open ? undefined : collapsedItemSx}
             >
-              <StyledListItemIcon sx={{ mr: open ? 2 : 0 }}>{item.icon}</StyledListItemIcon>
+              <StyledListItemIcon>{item.icon}</StyledListItemIcon>
 
               <StyledListItemText
                 primary={item.title}

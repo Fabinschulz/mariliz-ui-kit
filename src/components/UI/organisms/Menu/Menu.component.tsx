@@ -5,6 +5,7 @@ import { useState, useEffect, useRef } from 'react';
 import Box from '@mui/material/Box';
 import { IconButton, List, Skeleton, Stack, styled, Typography } from '@mui/material';
 import {
+  collapsedItemSx,
   Drawer,
   LogoBox,
   StyledDivider,
@@ -39,8 +40,10 @@ const TitleMenu = ({ title, open }: TitleMenuProps) => {
       sx={{
         color: 'neutral.medium',
         fontWeight: 500,
-        fontSize: '0.85rem',
-        my: 2,
+        fontSize: '0.75rem',
+        my: 1.5,
+        // Mesmo recuo dos itens, para o título alinhar com os ícones.
+        px: open ? '12px' : 0,
         textAlign: open ? 'left' : 'center'
       }}
     >
@@ -159,22 +162,14 @@ const Menu: FunctionComponent<MenuProps> = ({
         <TitleMenu title={labels.account} open={open} />
 
         <List disablePadding>
-          <StyledListItem disablePadding openMenu={open}>
+          <StyledListItem disablePadding>
             {onClickLogout && (
               <StyledListItemButton
-                sx={{
-                  minHeight: 48,
-                  justifyContent: open ? 'initial' : 'center',
-                  px: 2.5
-                }}
+                sx={open ? undefined : collapsedItemSx}
                 onClick={onClickLogout}
                 aria-label={open ? undefined : labels.logout}
               >
-                <StyledListItemIcon
-                  sx={{
-                    mr: open ? 2 : 0
-                  }}
-                >
+                <StyledListItemIcon>
                   <SignInIcon />
                 </StyledListItemIcon>
                 <StyledListItemText
